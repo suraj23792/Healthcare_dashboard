@@ -1,0 +1,100 @@
+{% extends 'base/base.html' %}
+
+{% block title %}Add Prescription{% endblock %}
+
+{% block page_title %}Add Prescription{% endblock %}
+
+{% block content %}
+<div class="card shadow-sm">
+    <div class="card-header bg-primary text-white">
+        <h5 class="mb-0">Add Prescription for {{ appointment.patient }}</h5>
+        <small>Appointment on {{ appointment.appointment_date }} with Dr. {{ appointment.doctor }}</small>
+    </div>
+    <div class="card-body">
+        <form method="post" id="prescriptionForm">
+            {% csrf_token %}
+
+            <div class="row mb-4">
+                <div class="col-md-4">
+                    <label for="valid_until" class="form-label fw-bold">Valid Until</label>
+                    <input type="date" name="valid_until" id="valid_until" class="form-control" required>
+                </div>
+            </div>
+
+            <div class="mb-4">
+                <label for="notes" class="form-label fw-bold">Prescription Notes</label>
+                <textarea name="notes" id="notes" class="form-control" rows="3" placeholder="General advice or notes..."></textarea>
+            </div>
+
+            <hr>
+
+            <h5 class="mb-3">Medicines</h5>
+            <div id="medicine-container">
+                <div class="medicine-row border p-3 mb-3 bg-light rounded shadow-sm">
+                    <div class="row g-3">
+                        <div class="col-md-4">
+                            <label class="form-label">Medicine Name *</label>
+                            <input type="text" name="medicine_name[]" class="form-control" placeholder="e.g. Paracetamol" required>
+                        </div>
+                        <div class="col-md-2">
+                            <label class="form-label">Dosage</label>
+                            <input type="text" name="dosage[]" class="form-control" placeholder="e.g. 500mg">
+                        </div>
+                        <div class="col-md-3">
+                            <label class="form-label">Frequency</label>
+                            <input type="text" name="frequency[]" class="form-control" placeholder="e.g. Twice a day">
+                        </div>
+                        <div class="col-md-3">
+                            <label class="form-label">Duration</label>
+                            <input type="text" name="duration[]" class="form-control" placeholder="e.g. 5 days">
+                        </div>
+                        <div class="col-12 mt-2">
+                            <label class="form-label">Instructions</label>
+                            <input type="text" name="instructions[]" class="form-control" placeholder="e.g. After food">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="d-flex justify-content-between align-items-center mt-4">
+                <button type="button" id="add-medicine" class="btn btn-outline-primary">
+                    <i class="bi bi-plus-circle"></i> Add Another Medicine
+                </button>
+                <div>
+                    <a href="{% url 'appointment_detail' appointment.id %}" class="btn btn-secondary me-2">Cancel</a>
+                    <button type="submit" class="btn btn-success px-4">Save Prescription</button>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    document.getElementById('add-medicine').addEventListener('click', function() {
+        const container = document.getElementById('medicine-container');
+        const firstRow = container.querySelector('.medicine-row');
+        const newRow = firstRow.cloneNode(true);
+
+        // Clear all inputs in the cloned row
+        newRow.querySelectorAll('input').forEach(input => {
+            input.value = '';
+        });
+
+        // Add a remove button to cloned rows
+        if (!newRow.querySelector('.remove-btn')) {
+            const removeBtn = document.createElement('button');
+            removeBtn.type = 'button';
+            removeBtn.className = 'btn btn-sm btn-danger mt-3 remove-btn';
+            removeBtn.innerText = 'Remove Medicine';
+            removeBtn.onclick = function() {
+                newRow.remove();
+            };
+            newRow.appendChild(removeBtn);
+        }
+
+        container.appendChild(newRow);
+    });
+</script>
+{% endblock %}
