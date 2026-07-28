@@ -13,8 +13,11 @@ Pharmacy Management: Tracks medicine inventory, prescriptions, and stock details
 Deployment Ready: Configured with Procfile and build.sh for smooth deployment on cloud platforms like Render.
 
 ## Sceenshots
+First Page
 <img width="1885" height="932" alt="Screenshot 2026-07-28 183316" src="https://github.com/user-attachments/assets/f88a1594-6d0d-4cf7-98d2-6762f91c92a7" />
+Registration Page
 <img width="1877" height="896" alt="Screenshot 2026-07-28 183336" src="https://github.com/user-attachments/assets/a9360e12-35f4-49ac-9997-e8b6e9faefdf" />
+Dashboard
 <img width="1897" height="951" alt="Screenshot 2026-07-28 183841" src="https://github.com/user-attachments/assets/da043dda-0341-4559-8914-bdfc44db3991" />
 
 
