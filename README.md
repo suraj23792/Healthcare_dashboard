@@ -33,22 +33,19 @@ Frontend: HTML, CSS, JavaScript (Django Templates)
 
 Deployment Tools: Gunicorn, Whitenoise
 
-## 📁 Project Structure
-Plaintext
 healthcare_dashboard/
-│
-├── accounts/          # User authentication and profile management
-├── appointments/      # Patient-doctor appointment booking logic
-├── doctors/           # Doctor profile and specialty management
-├── healthcare_dashboard/ # Main project configuration settings
-├── patients/          # Patient records and dashboard
-├── pharmacy/          # Pharmacy inventory and medicine management
-├── static/css/        # Stylesheets and static assets
-├── templates/         # HTML templates
-├── Procfile           # Process file for deployment
-├── build.sh           # Build script
-├── manage.py          # Django project management utility
-└── requirements.txt   # Project dependencies
+|-- accounts/          # User authentication and profile management
+|-- appointments/      # Patient-doctor appointment booking logic
+|-- doctors/           # Doctor profile and specialty management
+|-- healthcare_dashboard/ # Main project configuration settings
+|-- patients/          # Patient records and dashboard
+|-- pharmacy/          # Pharmacy inventory and medicine management
+|-- static/            # Stylesheets and static assets
+|-- templates/         # HTML templates
+|-- Procfile           # Process file for deployment
+|-- build.sh           # Build script
+|-- manage.py          # Django project management utility
+|-- requirements.txt   # Project dependencies
 ⚙️ Installation & Setup
 Clone the repository:
 
@@ -78,4 +75,4 @@ Open your browser and navigate to [http://127.0.0.1:8000/](http://127.0.0.1:8000
 👨‍💻 Author
 Suraj
 
-GitHub: @suraj23792
+
